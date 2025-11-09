@@ -1,0 +1,23 @@
+# Hardhat Node Dockerfile
+FROM node:18-alpine
+
+# Set working directory
+WORKDIR /app
+
+# Copy package files
+COPY package*.json ./
+
+# Install dependencies
+RUN npm ci && npm cache clean --force
+
+# Copy contracts and configuration
+COPY hardhat.config.js ./
+COPY contracts ./contracts
+COPY scripts ./scripts
+COPY test ./test
+
+# Expose Hardhat network port
+EXPOSE 8545
+
+# Run Hardhat node
+CMD ["npx", "hardhat", "node", "--hostname", "0.0.0.0"]

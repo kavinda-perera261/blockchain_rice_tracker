@@ -1,0 +1,44 @@
+{
+  "name": "blockchain-rice-tracker",
+  "version": "1.0.0",
+  "description": "Blockchain-based rice and paddy supply chain traceability system for Sri Lanka",
+  "main": "index.js",
+  "scripts": {
+    "compile": "hardhat compile",
+    "test": "hardhat test",
+    "deploy:local": "hardhat run scripts/deploy.js --network localhost",
+    "deploy:sepolia": "hardhat run scripts/deploy.js --network sepolia",
+    "node": "hardhat node",
+    "clean": "hardhat clean",
+    "backend": "cd backend && npm start",
+    "frontend": "cd frontend && npm start",
+    "dev": "concurrently \"npm run node\" \"npm run backend\" \"npm run frontend\""
+  },
+  "keywords": [
+    "blockchain",
+    "supply-chain",
+    "rice",
+    "traceability",
+    "sri-lanka",
+    "solidity",
+    "ethereum"
+  ],
+  "author": "Sri Lanka Rice Supply Chain Team",
+  "license": "MIT",
+  "devDependencies": {
+    "@nomicfoundation/hardhat-toolbox": "^4.0.0",
+    "@nomiclabs/hardhat-ethers": "^2.2.3",
+    "@nomiclabs/hardhat-waffle": "^2.0.6",
+    "chai": "^4.3.10",
+    "ethereum-waffle": "^4.0.10",
+    "ethers": "^6.9.0",
+    "hardhat": "^2.19.0",
+    "hardhat-gas-reporter": "^1.0.9",
+    "solidity-coverage": "^0.8.5"
+  },
+  "dependencies": {
+    "@openzeppelin/contracts": "^5.0.0",
+    "dotenv": "^16.3.1",
+    "concurrently": "^8.2.2"
+  }
+}
